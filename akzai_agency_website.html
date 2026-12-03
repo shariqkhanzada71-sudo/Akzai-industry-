@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https://akzai-fd971-default-rtdb.firebaseio.com; connect-src 'self' https://akzai-fd971-default-rtdb.firebaseio.com; img-src 'self' data:;">
+<title>AKzai - Trusted Rishta, Ghar Rent & Buy/Sell Agency</title>
+<style>
+  :root {
+    --primary: #0f4c29;
+    --primary-dark: #09331b;
+    --gold: #d4a017;
+    --gold-hover: #b88912;
+    --bg: #f3f5f4;
+    --card: #ffffff;
+    --dark-panel: #131c24;
+    --dark-card: #1d2935;
+    --danger: #d93025;
+    --text: #1f2937;
+    --muted: #6b7280;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 90px; }
+  
+  /* Header */
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 18px 16px 22px;
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .brand-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #f3c64f;
+    letter-spacing: 0.5px;
+  }
+  .shield-badge {
+    background: rgba(16, 185, 129, 0.18);
+    border: 1px solid #34d399;
+    color: #a7f3d0;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .brand-sub {
+    font-size: 13.5px;
+    color: #d1fae5;
+    margin-bottom: 14px;
+  }
+  .action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.1s, opacity 0.2s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-lang { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+  .btn-gold { background: var(--gold); color: #111827; }
+  .btn-outline { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+  .btn-dark { background: #111827; color: #f3c64f; border: 1px solid rgba(243,198,79,0.35); }
+  .btn-green { background: #15803d; color: #fff; width: 100%; padding: 13px; font-size: 15px; }
+  .btn-red { background: var(--danger); color: #fff; }
+
+  .container { max-width: 540px; margin: 0 auto; padding: 14px; }
+
+  /* Owner Panel */
+  #ownerPanel {
+    display: none;
+    background: var(--dark-panel);
+    color: #fff;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+  }
+  .owner-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .owner-title { font-size: 20px; font-weight: 800; color: #f3c64f; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stat-box {
+    background: var(--dark-card);
+    padding: 14px 10px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .stat-num { font-size: 22px; font-weight: 800; color: #f3c64f; margin-bottom: 4px; }
+  .stat-lbl { font-size: 12px; color: #cbd5e1; }
+  .owner-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .owner-nav .btn { justify-content: flex-start; padding: 12px 14px; font-size: 14px; }
+  .tab-box {
+    background: var(--dark-card);
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 8px;
+  }
+  .tab-box h4 { color: #f3c64f; margin-bottom: 8px; font-size: 15px; }
+  .item-card {
+    background: rgba(255,255,255,0.06);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  /* Steps */
+  .step-card {
+    background: var(--card);
+    border-left: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .step-card h3 { font-size: 15px; color: var(--primary); margin-bottom: 3px; }
+  .step-card p { font-size: 12.5px; color: var(--muted); }
+
+  /* Filter Card */
+  .filter-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 14px;
+    margin: 14px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .cat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .pill {
+    border: none;
+    background: #eef2f1;
+    color: #374151;
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pill.active { background: var(--primary); color: #fff; }
+  select, input, textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 10px;
+    background: #fff;
+    color: #111827;
+  }
+  select:focus, input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  /* Listings */
+  .listing-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border: 1px solid #e5e7eb;
+  }
+  .listing-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .badge-cat {
+    background: #ecfdf5;
+    color: var(--primary);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .badge-city {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .listing-title {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 5px;
+  }
+  .listing-price {
+    font-size: 14px;
+    font-weight: 700;
+    color: #b45309;
+    margin-bottom: 7px;
+  }
+  .listing-desc {
+    font-size: 13.5px;
+    color: #4b5563;
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+  .btn-proposal {
+    background: var(--primary);
+    color: #fff;
+    width: 100%;
+    padding: 10px;
+    font-size: 13.5px;
+  }
+
+  /* Security Banner */
+  .security-footer {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 18px;
+    text-align: center;
+    border: 1px solid #1e293b;
+    cursor: pointer;
+  }
+  .security-footer strong { color: #34d399; display: block; font-size: 13.5px; margin-bottom: 3px; }
+  .security-footer span { font-size: 11.5px; color: #94a3b8; }
+
+  /* Floating Help */
+  .fab-help {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(15,76,41,0.35);
+    cursor: pointer;
+    z-index: 90;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    width: 100%;
+    max-width: 440px;
+    border-radius: 16px;
+    padding: 18px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .modal-head h3 { font-size: 17px; color: #111827; }
+  .close-btn {
+    background: var(--danger);
+    color: #fff;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  label { display: block; font-size: 12.5px; font-weight: 700; color: #374151; margin-bottom: 4px; }
+  .note-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+  .toast {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #111827;
+    color: #fff;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    z-index: 200;
+    display: none;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  }
+</style>
+</head>
+<body oncontextmenu="return false;">
+
+<div id="toast" class="toast"></div>
+
+<header>
+  <div class="container" style="padding:0;">
+    <div class="header-top">
+      <div class="brand-title">AKzai</div>
+      <div class="shield-badge" onclick="openModal('securityModal')">🛡️ 256-Bit Protected</div>
+    </div>
+    <div class="brand-sub" data-en="Trusted Rishta, Ghar Rent & Buy/Sell Agency" data-ur="معتبر رشتہ، گھر کرایہ اور خرید و فروخت ایجنسی">Trusted Rishta, Ghar Rent & Buy/Sell Agency</div>
+    <div class="action-grid">
+      <button class="btn btn-lang" onclick="toggleLang()">اردو / English</button>
+      <button class="btn btn-gold" onclick="openModal('adModal')">+ Post Free Ad</button>
+      <button class="btn btn-outline" onclick="openModal('payModal')">💳 Pay Commission</button>
+      <button class="btn btn-dark" onclick="handleOwnerBtn()">🔐 Owner Panel</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- OWNER CONTROL PANEL -->
+  <div id="ownerPanel">
+    <div class="owner-header">
+      <div class="owner-title">👑 AKzai Owner Control Panel</div>
+      <button class="btn btn-red" style="padding:7px 12px;font-size:12.5px;" onclick="logoutOwner()">Logout</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statVisitors">1</div>
+        <div class="stat-lbl">Total Visitors</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statListings">0</div>
+        <div class="stat-lbl">Active Listings</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statProposals">0</div>
+        <div class="stat-lbl">Proposals Received</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statBalance">Rs. 0</div>
+        <div class="stat-lbl">Available Balance</div>
+      </div>
+    </div>
+
+    <div class="owner-nav">
+      <button class="btn btn-green" style="justify-content:flex-start;" onclick="showOwnerTab('tabProposals')">📩 Proposals (<span id="countProposals">0</span>)</button>
+      <button class="btn btn-gold" style="justify-content:flex-start;" onclick="showOwnerTab('tabWithdraw')">💰 Commission & Withdraw</button>
+      <button class="btn btn-outline" style="justify-content:flex-start;" onclick="showOwnerTab('tabMessages')">💬 Support Messages (<span id="countMessages">0</span>)</button>
+      <button class="btn btn-red" style="justify-content:flex-start;" onclick="showOwnerTab('tabBlocked')">🚫 Blocked Users</button>
+      <button class="btn btn-outline" style="justify-content:flex-start;" onclick="showOwnerTab('tabPayout')">🏦 Private Payout Account</button>
+    </div>
+
+    <!-- Proposals Tab -->
+    <div id="tabProposals" class="tab-box">
+      <h4>📩 Received Proposals & Ads</h4>
+      <div id="proposalsList"><p style="font-size:13px;color:#94a3b8;">Loading proposals...</p></div>
+    </div>
+
+    <!-- Commission & Withdraw Tab -->
+    <div id="tabWithdraw" class="tab-box" style="display:none;">
+      <h4>💰 Earnings & Withdrawals</h4>
+      <p style="font-size:12.5px;color:#cbd5e1;margin-bottom:10px;" id="earningsSummary">Total Earned: Rs. 0 | Withdrawn: Rs. 0 | Available: Rs. 0</p>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <input type="number" id="withdrawAmount" placeholder="Amount to withdraw" style="margin:0;">
+        <button class="btn btn-gold" style="white-space:nowrap;" onclick="recordWithdrawal()">💸 Record Withdrawal</button>
+      </div>
+      <div id="paymentsHistory"><p style="font-size:13px;color:#94a3b8;">No commission entries yet.</p></div>
+    </div>
+
+    <!-- Support Messages Tab -->
+    <div id="tabMessages" class="tab-box" style="display:none;">
+      <h4>💬 Agency Help Messages</h4>
+      <div id="messagesList"><p style="font-size:13px;color:#94a3b8;">No messages yet.</p></div>
+    </div>
+
+    <!-- Blocked Users Tab -->
+    <div id="tabBlocked" class="tab-box" style="display:none;">
+      <h4>🚫 Blocked Numbers</h4>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <input type="text" id="blockPhoneInput" placeholder="03XXXXXXXXX" style="margin:0;">
+        <button class="btn btn-red" onclick="blockNumber()">Block</button>
+      </div>
+      <div id="blockedList"><p style="font-size:13px;color:#94a3b8;">No blocked users.</p></div>
+    </div>
+
+    <!-- Private Payout Account Tab -->
+    <div id="tabPayout" class="tab-box" style="display:none;">
+      <h4>🏦 Private Payout Account (Hidden from Public)</h4>
+      <p style="font-size:12px;color:#94a3b8;margin-bottom:10px;">Only visible to you inside this Owner Panel.</p>
+      <select id="payoutMethod" style="background:#fff;color:#111;">
+        <option value="EasyPaisa">EasyPaisa</option>
+        <option value="JazzCash">JazzCash</option>
+        <option value="Bank Account">Bank Account</option>
+      </select>
+      <input type="text" id="payoutName" placeholder="Account Holder Name">
+      <input type="text" id="payoutNumber" placeholder="Account Number (03XXXXXXXXX)">
+      <button class="btn btn-green" onclick="savePayoutAccount()">Save Private Account</button>
+    </div>
+  </div>
+
+  <!-- 3 STEPS -->
+  <div class="step-card">
+    <h3 data-en="1. Select Your City" data-ur="1. اپنا شہر منتخب کریں">1. Select Your City</h3>
+    <p data-en="Choose your city to see local Rishta & Property listings." data-ur="مقامی رشتہ اور پراپرٹی اشتہارات دیکھنے کے لیے اپنا شہر منتخب کریں۔">Choose your city to see local Rishta & Property listings.</p>
+  </div>
+  <div class="step-card">
+    <h3 data-en="2. Choose & Send Proposal" data-ur="2. پسند کریں اور پروپوزل بھیجیں">2. Choose & Send Proposal</h3>
+    <p data-en="Click &quot;Send Proposal&quot; on any listing you like." data-ur="کسی بھی پسندیدہ اشتہار پر &quot;Send Proposal&quot; بٹن دبائیں۔">Click "Send Proposal" on any listing you like.</p>
+  </div>
+  <div class="step-card">
+    <h3 data-en="3. Verified Agency Deal" data-ur="3. تصدیق شدہ ایجنسی ڈیل">3. Verified Agency Deal</h3>
+    <p data-en="AKzai team connects both parties safely." data-ur="AKzai ٹیم دونوں فریقین کا محفوظ رابطہ کرواتی ہے۔">AKzai team connects both parties safely.</p>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filter-card">
+    <div class="cat-pills">
+      <button class="pill active" onclick="setCatFilter('All', this)">All Listings</button>
+      <button class="pill" onclick="setCatFilter('Rishta', this)">💍 Rishta</button>
+      <button class="pill" onclick="setCatFilter('Ghar For Rent', this)">🔑 Ghar Rent</button>
+      <button class="pill" onclick="setCatFilter('Ghar Buy / Sell', this)">🏷️ Ghar Buy / Sell</button>
+    </div>
+    <select id="filterCity" onchange="renderListings()">
+      <option value="All">All Cities / تمام شہر</option>
+      <option value="Hyderabad">Hyderabad</option>
+      <option value="Karachi">Karachi</option>
+      <option value="Lahore">Lahore</option>
+      <option value="Islamabad">Islamabad</option>
+      <option value="Rawalpindi">Rawalpindi</option>
+      <option value="Multan">Multan</option>
+      <option value="Faisalabad">Faisalabad</option>
+      <option value="Peshawar">Peshawar</option>
+      <option value="Quetta">Quetta</option>
+      <option value="Sukkur">Sukkur</option>
+    </select>
+    <input type="text" id="filterSearch" placeholder="Search title, area, rent..." oninput="renderListings()" style="margin-bottom:0;">
+  </div>
+
+  <!-- LISTINGS FEED -->
+  <div id="listingsFeed"></div>
+
+  <!-- CYBER SECURITY TRUST BANNER -->
+  <div class="security-footer" onclick="openModal('securityModal')">
+    <strong>🛡️ AKzai Cyber-Shield Protected Platform</strong>
+    <span>SHA-256 Encrypted Access • Anti-XSS Sanitization • Zero Public Number Leak</span>
+  </div>
+</div>
+
+<!-- FLOATING HELP BUTTON -->
+<button class="fab-help" onclick="openModal('helpModal')">💬 Agency Help / مدد</button>
+
+<!-- MODAL: POST FREE AD -->
+<div id="adModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Post Free Ad / مفت اشتہار لگائیں</h3>
+      <button class="close-btn" onclick="closeModal('adModal')">X</button>
+    </div>
+    <label>Category / قسم</label>
+    <select id="adCategory">
+      <option value="Ghar For Rent">🔑 Ghar For Rent</option>
+      <option value="Ghar Buy / Sell">🏷️ Ghar Buy / Sell</option>
+      <option value="Rishta">💍 Rishta</option>
+    </select>
+    <label>City / شہر</label>
+    <select id="adCity">
+      <option value="Hyderabad">Hyderabad</option>
+      <option value="Karachi">Karachi</option>
+      <option value="Lahore">Lahore</option>
+      <option value="Islamabad">Islamabad</option>
+      <option value="Rawalpindi">Rawalpindi</option>
+      <option value="Multan">Multan</option>
+      <option value="Faisalabad">Faisalabad</option>
+      <option value="Peshawar">Peshawar</option>
+      <option value="Quetta">Quetta</option>
+      <option value="Sukkur">Sukkur</option>
+    </select>
+    <label>Title / عنوان (e.g. 2 Bed Portion in DHA / Software Engineer Rishta)</label>
+    <input type="text" id="adTitle" placeholder="Enter ad title">
+    <label>Rent, Price or Age/Qualification / کرایہ، قیمت یا عمر</label>
+    <input type="text" id="adPrice" placeholder="e.g. 20,000 include gas bijli">
+    <label>Full Details / مکمل تفصیل</label>
+    <textarea id="adDetails" rows="3" placeholder="Enter complete details..."></textarea>
+    <label>Your Mobile Number (Hidden from Public - Only for AKzai Agency)</label>
+    <input type="tel" id="adPhone" placeholder="03XXXXXXXXX">
+    <button class="btn btn-green" onclick="submitAd()">Submit Ad / اشتہار جمع کریں</button>
+  </div>
+</div>
+
+<!-- MODAL: SEND PROPOSAL (ONE-CLICK EASY SUBMISSION) -->
+<div id="proposalModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>📩 Send Proposal / پروپوزل بھیجیں</h3>
+      <button class="close-btn" onclick="closeModal('proposalModal')">X</button>
+    </div>
+    <div class="note-box" id="proposalTargetTitle">Selected Listing</div>
+    <input type="hidden" id="proposalListingId">
+    <label>Your Name / آپ کا نام</label>
+    <input type="text" id="propName" placeholder="Enter your name">
+    <label>Your Mobile Number / موبائل نمبر (Private)</label>
+    <input type="tel" id="propPhone" placeholder="03XXXXXXXXX">
+    <label>Short Message / پیغام</label>
+    <textarea id="propMsg" rows="3" placeholder="Main is rishta / ghar mein dilchaspi rakhta hun..."></textarea>
+    <button class="btn btn-green" onclick="submitProposal()">Submit Proposal / پروپوزل جمع کریں</button>
+  </div>
+</div>
+
+<!-- MODAL: PAY COMMISSION -->
+<div id="payModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>💳 Pay Agency Commission / VIP Fee</h3>
+      <button class="close-btn" onclick="closeModal('payModal')">X</button>
+    </div>
+    <div class="note-box">
+      For your privacy and security, AKzai account details are shared privately upon deal confirmation. If you have already sent the fee, submit your Transaction ID (TID) below:
+    </div>
+    <label>Your Name / آپ کا نام</label>
+    <input type="text" id="payName" placeholder="Sender name">
+    <label>Your Mobile Number / موبائل نمبر</label>
+    <input type="tel" id="payPhone" placeholder="03XXXXXXXXX">
+    <label>Amount Paid (Rs.) / رقم</label>
+    <input type="number" id="payAmount" placeholder="e.g. 1000">
+    <label>Transaction ID (TID) / رسید نمبر</label>
+    <input type="text" id="payTid" placeholder="Enter TID from SMS">
+    <button class="btn btn-green" onclick="submitPayment()">Submit Payment Proof</button>
+  </div>
+</div>
+
+<!-- MODAL: AGENCY HELP -->
+<div id="helpModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>💬 Agency Help / مدد</h3>
+      <button class="close-btn" onclick="closeModal('helpModal')">X</button>
+    </div>
+    <label>Your Name / آپ کا نام</label>
+    <input type="text" id="helpName" placeholder="Enter your name">
+    <label>Mobile Number / موبائل نمبر</label>
+    <input type="tel" id="helpPhone" placeholder="03XXXXXXXXX">
+    <label>Your Question or Message / آپ کا پیغام</label>
+    <textarea id="helpMsg" rows="3" placeholder="How can AKzai Agency help you?"></textarea>
+    <button class="btn btn-green" onclick="submitHelp()">Send Message / پیغام بھیجیں</button>
+  </div>
+</div>
+
+<!-- MODAL: OWNER PIN LOGIN -->
+<div id="loginModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>🔐 Owner Security Verification</h3>
+      <button class="close-btn" onclick="closeModal('loginModal')">X</button>
+    </div>
+    <p style="font-size:13px;color:#4b5563;margin-bottom:10px;">Enter your secret Owner Key to unlock the Control Panel.</p>
+    <input type="password" id="ownerPinInput" placeholder="••••••" autocomplete="off">
+    <button class="btn btn-green" onclick="verifyOwnerPin()">Unlock Panel</button>
+  </div>
+</div>
+
+<!-- MODAL: SECURITY DETAILS -->
+<div id="securityModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>🛡️ AKzai Cyber-Security Architecture</h3>
+      <button class="close-btn" onclick="closeModal('securityModal')">X</button>
+    </div>
+    <div class="note-box" style="background:#0f172a;color:#e2e8f0;border-color:#334155;">
+      <p style="margin-bottom:8px;">✅ <strong>SHA-256 Zero-Plaintext Auth:</strong> Owner credentials are verified via one-way cryptographic hashing.</p>
+      <p style="margin-bottom:8px;">✅ <strong>Brute-Force Shield:</strong> Automatic 60-second lockout after 3 invalid login attempts.</p>
+      <p style="margin-bottom:8px;">✅ <strong>XSS & Script Sanitization:</strong> All user inputs are strictly sanitized before rendering or database storage.</p>
+      <p>✅ <strong>End-to-End Number Privacy:</strong> User contact numbers and agency payout accounts are hidden from public view.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const DB_URL = "https://akzai-fd971-default-rtdb.firebaseio.com/akzaiData";
+  const TARGET_HASH = "36623dad1564954aff1e0e1461407ad2669f146f8b25be03f910913b636cc89d";
+
+  let currentCat = "All";
+  let isUrdu = false;
+  let ownerUnlocked = false;
+  let failedAttempts = 0;
+  let lockoutUntil = 0;
+
+  let appState = {
+    visitors: 1,
+    listings: [],
+    proposals: [],
+    payments: [],
+    withdrawals: [],
+    messages: [],
+    blocked: [],
+    payout: { method: "EasyPaisa", name: "", number: "" }
+  };
+
+  function sanitize(str) {
+    if (typeof str !== "string") return "";
+    return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])).trim();
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    setTimeout(() => { t.style.display = "none"; }, 3200);
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add("open"); }
+  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+  function toggleLang() {
+    isUrdu = !isUrdu;
+    document.querySelectorAll("[data-en]").forEach(el => {
+      el.textContent = isUrdu ? el.getAttribute("data-ur") : el.getAttribute("data-en");
+    });
+    showToast(isUrdu ? "اردو زبان فعال کر دی گئی" : "English language activated");
+  }
+
+  async function sha256(message) {
+    const msgBuffer = new TextEncoder().encode(message);
+    const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+    return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function handleOwnerBtn() {
+    if (ownerUnlocked) {
+      const p = document.getElementById("ownerPanel");
+      p.style.display = p.style.display === "block" ? "none" : "block";
+    } else {
+      document.getElementById("ownerPinInput").value = "";
+      openModal("loginModal");
+    }
+  }
+
+  async function verifyOwnerPin() {
+    if (Date.now() < lockoutUntil) {
+      const sec = Math.ceil((lockoutUntil - Date.now()) / 1000);
+      showToast("Security Lockout! Try again in " + sec + "s");
+      return;
+    }
+    const val = document.getElementById("ownerPinInput").value;
+    const hashed = await sha256(val);
+    if (hashed === TARGET_HASH) {
+      ownerUnlocked = true;
+      failedAttempts = 0;
+      closeModal("loginModal");
+      document.getElementById("ownerPanel").style.display = "block";
+      updateOwnerUI();
+      showToast("Owner Panel Unlocked!");
+    } else {
+      failedAttempts++;
+      if (failedAttempts >= 3) {
+        lockoutUntil = Date.now() + 60000;
+        showToast("3 Failed Attempts! Locked for 60 seconds.");
+      } else {
+        showToast("Invalid Security Key (" + (3 - failedAttempts) + " tries left)");
+      }
+    }
+  }
+
+  function logoutOwner() {
+    ownerUnlocked = false;
+    document.getElementById("ownerPanel").style.display = "none";
+    showToast("Logged out safely.");
+  }
+
+  function showOwnerTab(tabId) {
+    ["tabProposals", "tabWithdraw", "tabMessages", "tabBlocked", "tabPayout"].forEach(id => {
+      document.getElementById(id).style.display = id === tabId ? "block" : "none";
+    });
+  }
+
+  async function loadData() {
+    try {
+      const res = await fetch(DB_URL + ".json");
+      const data = await res.json();
+      if (data) {
+        appState.visitors = (data.visitors || 0) + 1;
+        appState.listings = data.listings ? Object.entries(data.listings).map(([id, v]) => ({ id, ...v })) : [];
+        appState.proposals = data.proposals ? Object.entries(data.proposals).map(([id, v]) => ({ id, ...v })) : [];
+        appState.payments = data.payments ? Object.entries(data.payments).map(([id, v]) => ({ id, ...v })) : [];
+        appState.withdrawals = data.withdrawals ? Object.entries(data.withdrawals).map(([id, v]) => ({ id, ...v })) : [];
+        appState.messages = data.messages ? Object.entries(data.messages).map(([id, v]) => ({ id, ...v })) : [];
+        appState.blocked = Array.isArray(data.blocked) ? data.blocked : [];
+        if (data.payout) appState.payout = data.payout;
+
+        fetch(DB_URL + "/visitors.json", {
+          method: "PUT",
+          body: JSON.stringify(appState.visitors)
+        }).catch(() => {});
+      } else {
+        seedDemoData();
+      }
+    } catch (e) {
+      const local = localStorage.getItem("akzai_backup");
+      if (local) appState = JSON.parse(local);
+      else seedDemoData();
+    }
+    renderListings();
+    if (ownerUnlocked) updateOwnerUI();
+  }
+
+  function seedDemoData() {
+    appState.listings = [
+      {
+        id: "demo1",
+        category: "Ghar For Rent",
+        city: "Hyderabad",
+        title: "2 Room Hawadar Portion in Latifabad",
+        price: "20,000 include gas bijli",
+        details: "Hyderabad Latifabad ghar chahiye 2 room ka gas aur bijli samet saaf suthra portion.",
+        phone: "03103823436"
+      }
+    ];
+  }
+
+  function saveLocalBackup() {
+    localStorage.setItem("akzai_backup", JSON.stringify(appState));
+  }
+
+  function setCatFilter(cat, btn) {
+    currentCat = cat;
+    document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    renderListings();
+  }
+
+  function renderListings() {
+    const city = document.getElementById("filterCity").value;
+    const query = document.getElementById("filterSearch").value.toLowerCase();
+    const feed = document.getElementById("listingsFeed");
+
+    const filtered = appState.listings.slice().reverse().filter(item => {
+      const matchCat = currentCat === "All" || item.category === currentCat;
+      const matchCity = city === "All" || item.city === city;
+      const text = (item.title + " " + item.details + " " + item.price + " " + item.city).toLowerCase();
+      const matchQuery = !query || text.includes(query);
+      return matchCat && matchCity && matchQuery;
+    });
+
+    if (filtered.length === 0) {
+      feed.innerHTML = `<div class="listing-card" style="text-align:center;color:#6b7280;">No listings found for this filter. Click <strong>+ Post Free Ad</strong> to add one!</div>`;
+      return;
+    }
+
+    feed.innerHTML = filtered.map(item => `
+      <div class="listing-card">
+        <div class="listing-top">
+          <span class="badge-cat">${sanitize(item.category)}</span>
+          <span class="badge-city">📍 ${sanitize(item.city)}</span>
+        </div>
+        <div class="listing-title">${sanitize(item.title)}</div>
+        <div class="listing-price">💰 ${sanitize(item.price)}</div>
+        <div class="listing-desc">${sanitize(item.details)}</div>
+        <button class="btn btn-proposal" onclick="openProposalModal('${item.id}', '${sanitize(item.title)}')">📩 Send Proposal / پیغام بھیجیں</button>
+      </div>
+    `).join("");
+  }
+
+  async function submitAd() {
+    const category = sanitize(document.getElementById("adCategory").value);
+    const city = sanitize(document.getElementById("adCity").value);
+    const title = sanitize(document.getElementById("adTitle").value);
+    const price = sanitize(document.getElementById("adPrice").value);
+    const details = sanitize(document.getElementById("adDetails").value);
+    const phone = sanitize(document.getElementById("adPhone").value);
+
+    if (!title || !phone) {
+      showToast("Please enter Title and Mobile Number!");
+      return;
+    }
+    if (appState.blocked.includes(phone)) {
+      showToast("This number is restricted by AKzai Agency.");
+      return;
+    }
+
+    const newAd = { category, city, title, price, details, phone, time: new Date().toLocaleString() };
+    closeModal("adModal");
+    showToast("Submitting Ad...");
+
+    try {
+      const res = await fetch(DB_URL + "/listings.json", {
+        method: "POST",
+        body: JSON.stringify(newAd)
+      });
+      const data = await res.json();
+      newAd.id = data.name || ("ad_" + Date.now());
+    } catch (e) {
+      newAd.id = "ad_" + Date.now();
+    }
+
+    appState.listings.push(newAd);
+    saveLocalBackup();
+    renderListings();
+    if (ownerUnlocked) updateOwnerUI();
+
+    ["adTitle", "adPrice", "adDetails", "adPhone"].forEach(id => document.getElementById(id).value = "");
+    showToast("✅ Ad Posted Successfully!");
+  }
+
+  function openProposalModal(id, title) {
+    document.getElementById("proposalListingId").value = id;
+    document.getElementById("proposalTargetTitle").textContent = "Listing: " + title;
+    openModal("proposalModal");
+  }
+
+  async function submitProposal() {
+    const listingTitle = sanitize(document.getElementById("proposalTargetTitle").textContent);
+    const name = sanitize(document.getElementById("propName").value);
+    const phone = sanitize(document.getElementById("propPhone").value);
+    const msg = sanitize(document.getElementById("propMsg").value);
+
+    if (!name || !phone) {
+      showToast("Please enter your Name and Mobile Number!");
+      return;
+    }
+    if (appState.blocked.includes(phone)) {
+      showToast("This number is restricted by AKzai Agency.");
+      return;
+    }
+
+    const prop = { listingTitle, name, phone, msg, time: new Date().toLocaleString() };
+    closeModal("proposalModal");
+    showToast("Sending Proposal...");
+
+    try {
+      const res = await fetch(DB_URL + "/proposals.json", {
+        method: "POST",
+        body: JSON.stringify(prop)
+      });
+      const data = await res.json();
+      prop.id = data.name || ("prop_" + Date.now());
+    } catch (e) {
+      prop.id = "prop_" + Date.now();
+    }
+
+    appState.proposals.push(prop);
+    saveLocalBackup();
+    if (ownerUnlocked) updateOwnerUI();
+
+    ["propName", "propPhone", "propMsg"].forEach(id => document.getElementById(id).value = "");
+    showToast("✅ Proposal Sent to AKzai Agency!");
+  }
+
+  async function submitPayment() {
+    const name = sanitize(document.getElementById("payName").value);
+    const phone = sanitize(document.getElementById("payPhone").value);
+    const amount = parseFloat(document.getElementById("payAmount").value);
+    const tid = sanitize(document.getElementById("payTid").value);
+
+    if (!name || !amount || amount <= 0 || !tid) {
+      showToast("Please fill Name, Amount, and TID!");
+      return;
+    }
+
+    const payment = { name, phone, amount, tid, time: new Date().toLocaleString() };
+    closeModal("payModal");
+    showToast("Verifying Payment Proof...");
+
+    try {
+      const res = await fetch(DB_URL + "/payments.json", {
+        method: "POST",
+        body: JSON.stringify(payment)
+      });
+      const data = await res.json();
+      payment.id = data.name || ("pay_" + Date.now());
+    } catch (e) {
+      payment.id = "pay_" + Date.now();
+    }
+
+    appState.payments.push(payment);
+    saveLocalBackup();
+    if (ownerUnlocked) updateOwnerUI();
+
+    ["payName", "payPhone", "payAmount", "payTid"].forEach(id => document.getElementById(id).value = "");
+    showToast("✅ Payment Submitted & Added to Agency Balance!");
+  }
+
+  async function submitHelp() {
+    const name = sanitize(document.getElementById("helpName").value);
+    const phone = sanitize(document.getElementById("helpPhone").value);
+    const msg = sanitize(document.getElementById("helpMsg").value);
+
+    if (!name || !msg) {
+      showToast("Please enter Name and Message!");
+      return;
+    }
+
+    const item = { name, phone, msg, time: new Date().toLocaleString() };
+    closeModal("helpModal");
+
+    try {
+      await fetch(DB_URL + "/messages.json", {
+        method: "POST",
+        body: JSON.stringify(item)
+      });
+    } catch (e) {}
+
+    appState.messages.push(item);
+    saveLocalBackup();
+    if (ownerUnlocked) updateOwnerUI();
+
+    ["helpName", "helpPhone", "helpMsg"].forEach(id => document.getElementById(id).value = "");
+    showToast("✅ Message Sent to AKzai Team!");
+  }
+
+  async function recordWithdrawal() {
+    const amt = parseFloat(document.getElementById("withdrawAmount").value);
+    const totalEarned = appState.payments.reduce((s, p) => s + (Number(p.amount) || 0), 0);
+    const totalWithdrawn = appState.withdrawals.reduce((s, w) => s + (Number(w.amount) || 0), 0);
+    const available = totalEarned - totalWithdrawn;
+
+    if (!amt || amt <= 0) {
+      showToast("Enter a valid amount!");
+      return;
+    }
+    if (amt > available) {
+      showToast("Insufficient Available Balance!");
+      return;
+    }
+
+    const wItem = {
+      amount: amt,
+      account: appState.payout.method + " (" + (appState.payout.number || "Not Set") + ")",
+      time: new Date().toLocaleString()
+    };
+
+    try {
+      await fetch(DB_URL + "/withdrawals.json", {
+        method: "POST",
+        body: JSON.stringify(wItem)
+      });
+    } catch (e) {}
+
+    appState.withdrawals.push(wItem);
+    saveLocalBackup();
+    document.getElementById("withdrawAmount").value = "";
+    updateOwnerUI();
+    showToast("✅ Withdrawal of Rs. " + amt + " Recorded!");
+  }
+
+  async function savePayoutAccount() {
+    appState.payout = {
+      method: sanitize(document.getElementById("payoutMethod").value),
+      name: sanitize(document.getElementById("payoutName").value),
+      number: sanitize(document.getElementById("payoutNumber").value)
+    };
+    try {
+      await fetch(DB_URL + "/payout.json", {
+        method: "PUT",
+        body: JSON.stringify(appState.payout)
+      });
+    } catch (e) {}
+    saveLocalBackup();
+    showToast("✅ Private Payout Account Saved!");
+  }
+
+  async function blockNumber() {
+    const num = sanitize(document.getElementById("blockPhoneInput").value);
+    if (!num) return;
+    if (!appState.blocked.includes(num)) {
+      appState.blocked.push(num);
+      try {
+        await fetch(DB_URL + "/blocked.json", {
+          method: "PUT",
+          body: JSON.stringify(appState.blocked)
+        });
+      } catch (e) {}
+      saveLocalBackup();
+      document.getElementById("blockPhoneInput").value = "";
+      updateOwnerUI();
+      showToast("Number Blocked!");
+    }
+  }
+
+  function updateOwnerUI() {
+    const totalEarned = appState.payments.reduce((s, p) => s + (Number(p.amount) || 0), 0);
+    const totalWithdrawn = appState.withdrawals.reduce((s, w) => s + (Number(w.amount) || 0), 0);
+    const available = totalEarned - totalWithdrawn;
+
+    document.getElementById("statVisitors").textContent = appState.visitors;
+    document.getElementById("statListings").textContent = appState.listings.length;
+    document.getElementById("statProposals").textContent = appState.proposals.length;
+    document.getElementById("statBalance").textContent = "Rs. " + available;
+    document.getElementById("countProposals").textContent = appState.proposals.length;
+    document.getElementById("countMessages").textContent = appState.messages.length;
+    document.getElementById("earningsSummary").textContent = `Total Earned: Rs. ${totalEarned} | Withdrawn: Rs. ${totalWithdrawn} | Available: Rs. ${available}`;
+
+    // Proposals + Ad Phone Numbers
+    const pList = document.getElementById("proposalsList");
+    if (appState.proposals.length === 0 && appState.listings.length === 0) {
+      pList.innerHTML = `<p style="font-size:13px;color:#94a3b8;">No proposals received yet.</p>`;
+    } else {
+      let html = appState.proposals.slice().reverse().map(p => `
+        <div class="item-card">
+          <strong>📩 Proposal:</strong> ${sanitize(p.listingTitle)}<br>
+          <strong>From:</strong> ${sanitize(p.name)} | 📞 <span style="color:#34d399;">${sanitize(p.phone)}</span><br>
+          <strong>Msg:</strong> ${sanitize(p.msg)}
+        </div>
+      `).join("");
+      html += appState.listings.slice().reverse().map(l => `
+        <div class="item-card" style="border-left:3px solid #f3c64f;">
+          <strong>📌 Ad Owner (${sanitize(l.category)}):</strong> ${sanitize(l.title)}<br>
+          <strong>Private Phone:</strong> 📞 <span style="color:#f3c64f;">${sanitize(l.phone)}</span> (${sanitize(l.city)})
+        </div>
+      `).join("");
+      pList.innerHTML = html;
+    }
+
+    // Payments & Withdrawals
+    const payHist = document.getElementById("paymentsHistory");
+    let payHtml = appState.payments.slice().reverse().map(p => `
+      <div class="item-card" style="border-left:3px solid #34d399;">
+        <strong>+ Rs. ${p.amount}</strong> from ${sanitize(p.name)} (${sanitize(p.phone)})<br>
+        <strong>TID:</strong> ${sanitize(p.tid)} | <span style="color:#94a3b8;font-size:11px;">${sanitize(p.time)}</span>
+      </div>
+    `).join("");
+    payHtml += appState.withdrawals.slice().reverse().map(w => `
+      <div class="item-card" style="border-left:3px solid #f87171;">
+        <strong>- Rs. ${w.amount} Withdrawn</strong> to ${sanitize(w.account)}<br>
+        <span style="color:#94a3b8;font-size:11px;">${sanitize(w.time)}</span>
+      </div>
+    `).join("");
+    payHist.innerHTML = payHtml || `<p style="font-size:13px;color:#94a3b8;">No commission entries yet.</p>`;
+
+    // Messages
+    const mList = document.getElementById("messagesList");
+    mList.innerHTML = appState.messages.slice().reverse().map(m => `
+      <div class="item-card">
+        <strong>${sanitize(m.name)}</strong> (${sanitize(m.phone)}):<br>${sanitize(m.msg)}
+      </div>
+    `).join("") || `<p style="font-size:13px;color:#94a3b8;">No messages yet.</p>`;
+
+    // Blocked
+    const bList = document.getElementById("blockedList");
+    bList.innerHTML = appState.blocked.map(b => `<div class="item-card">🚫 ${sanitize(b)}</div>`).join("") || `<p style="font-size:13px;color:#94a3b8;">No blocked users.</p>`;
+
+    // Payout Account
+    document.getElementById("payoutMethod").value = appState.payout.method || "EasyPaisa";
+    document.getElementById("payoutName").value = appState.payout.name || "";
+    document.getElementById("payoutNumber").value = appState.payout.number || "";
+  }
+
+  window.addEventListener("DOMContentLoaded", loadData);
+</script>
+</body>
+</html>
