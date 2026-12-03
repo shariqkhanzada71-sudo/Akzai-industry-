@@ -204,7 +204,7 @@
   </div>
   <div class="header-actions">
     <button class="btn-light" onclick="toggleLang()" id="langBtn">اردو / English</button>
-    <button class="btn-gold" onclick="openModal('postModal')" id="postAdBtn">+ Post Free Ad</button>+post save ditail>/button>
+    <button class="btn-gold" onclick="openModal('postModal')" id="postAdBtn">+ Post Free Ad</button>+post save details il>/button>
     <button class="btn-light" onclick="openModal('commissionModal')" id="commBtn">💳 Pay Commission</button>
     <button class="btn-dark" onclick="openModal('loginModal')" id="ownerBtn">🔐 Owner Panel</button>
   </div>
@@ -571,6 +571,24 @@
     </div>
     <button class="btn-dark" style="width:100%;" onclick="verifyOwner()">Unlock Control Panel</button>
   </div>
+  <!-- App Rating Section -->
+<div style="padding: 15px; border: 1px solid #ccc; border-radius: 8px; margin: 15px 0; background: #fff;">
+  <h3>App ko Rate Karein</h3>
+  
+  <select id="star-rating" style="padding: 6px; border-radius: 4px;">
+    <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐ (5 Stars)</option>
+    <option value="⭐⭐⭐⭐">⭐⭐⭐⭐ (4 Stars)</option>
+    <option value="⭐⭐⭐">⭐⭐⭐ (3 Stars)</option>
+    <option value="⭐⭐">⭐⭐ (2 Stars)</option>
+    <option value="⭐">⭐ (1 Star)</option>
+  </select>
+
+  <input type="text" id="review-text" placeholder="Apni raye likhein..." style="padding: 6px; width: 65%; margin: 5px 0;">
+  <button onclick="saveRating()" style="padding: 6px 12px; cursor: pointer;">Submit</button>
+
+  <h4 style="margin-top: 15px;">Sab Users ke Reviews:</h4>
+  <div id="reviews-list">Loading reviews...</div>
+</div>
 </div>
 
 <script>
@@ -947,6 +965,53 @@
   }
 
   syncFromCloud();
+  // Rating ko Firebase mein save karne ke liye
+async function saveRating() {
+  const stars = document.getElementById("star-rating").value;
+  const comment = document.getElementById("review-text").value.trim();
+
+  if (!comment) {
+    alert("Meherbani karke pehle kuch likhein!");
+    return;
+  }
+
+  try {
+    await fetch(`${FIREBASE_DB_URL}/app_ratings.json`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ stars: stars, comment: comment })
+    });
+    
+    document.getElementById("review-text").value = "";
+    loadRatings(); // Foran naya review dikhane ke liye
+  } catch (error) {
+    alert("Rating save nahi ho saki, dobara koshish karein.");
+  }
+}
+
+// Sab users ke reviews Firebase se mangwa kar dikhane ke liye
+async function loadRatings() {
+  try {
+    const res = await fetch(`${FIREBASE_DB_URL}/app_ratings.json`);
+    const data = await res.json();
+    const listDiv = document.getElementById("reviews-list");
+    listDiv.innerHTML = "";
+
+    if (!data) {
+      listDiv.innerHTML = "<p>Abhi tak koi review nahi hai.</p>";
+      return;
+    }
+
+    Object.values(data).reverse().forEach(item => {
+      listDiv.innerHTML += `<p style="border-bottom: 1px solid #eee; padding: 5px 0;"><strong>${item.stars}</strong>: ${item.comment}</p>`;
+    });
+  } catch (error) {
+    console.error("Error loading ratings:", error);
+  }
+}
+
+// Page khulte hi purane reviews load karne ke liye
+loadRatings();
 </script>
 </body>
 </html>
